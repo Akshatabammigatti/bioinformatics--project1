@@ -1,0 +1,15 @@
+cd /d "C:\Users\VINOD\Desktop\DNA_Protein_ExPASy_Project"
+py -3.15 translate_dna.py
+dir 
+cd /d "C:\Users\VINOD\Desktop\DNA_Protein_ExPASy_Project"
+dir
+notepad translate_dna.py
+dir *.ab1
+py -3.15 -c "from Bio import SeqIO; f=r'1st_BASE_4231957_Mutnat_K142V_cloning_m_CD154_forward__primer.ab1'; r=SeqIO.read(f, 'abi'); print('Forward sequence length:', len(r.seq)); print('First 100 bases:', r.seq[:100]); print('Available annotations:', list(r.annotations.keys()))"
+py -3.15 -c "from Bio import SeqIO; f=r'1st_BASE_4231958_Mutnat_K142V_cloning_m_CD154_reverse__primer.ab1'; r=SeqIO.read(f, 'abi'); print('Reverse sequence length:', len(r.seq)); print('First 100 bases:', r.seq[:100]); print('Available annotations:', list(r.annotations.keys()))"
+py -3.15 -c "from Bio import SeqIO; r=SeqIO.read('1st_BASE_4231957_Mutnat_K142V_cloning_m_CD154_forward__primer.ab1', 'abi'); q=r.letter_annotations.get('phred_quality', []); print('Quality scores available:', bool(q)); print('Number of quality scores:', len(q)); print('First 20 quality scores:', q[:20]); print('Bases with Q20 or higher:', sum(x>=20 for x in q)); print('Bases below Q20:', sum(x<20 for x in q))"
+py -3.15 -c "from Bio import SeqIO; r=SeqIO.read('1st_BASE_4231958_Mutnat_K142V_cloning_m_CD154_reverse__primer.ab1', 'abi'); q=r.letter_annotations.get('phred_quality', []); print('Quality scores available:', bool(q)); print('Number of quality scores:', len(q)); print('First 20 quality scores:', q[:20]); print('Bases with Q20 or higher:', sum(x>=20 for x in q)); print('Bases below Q20:', sum(x<20 for x in q))"
+py -3.15 -c "from Bio import SeqIO; r=SeqIO.read('1st_BASE_4231957_Mutnat_K142V_cloning_m_CD154_forward__primer.ab1', 'abi'); q=r.letter_annotations['phred_quality']; print('Start-End | Average Q | Bases below Q20'); [(print(f'{i+1}-{min(i+100,len(q))} | {sum(q[i:i+100])/len(q[i:i+100]):.1f} | {sum(x<20 for x in q[i:i+100])}')) for i in range(0,len(q),100)]"
+py -3.15 -c "from Bio import SeqIO; r=SeqIO.read('1st_BASE_4231958_Mutnat_K142V_cloning_m_CD154_reverse__primer.ab1', 'abi'); q=r.letter_annotations['phred_quality']; print('Start-End | Average Q | Bases below Q20'); [(print(f'{i+1}-{min(i+100,len(q))} | {sum(q[i:i+100])/len(q[i:i+100]):.1f} | {sum(x<20 for x in q[i:i+100])}')) for i in range(0,len(q),100)]"
+py -3.15 -c "from Bio import SeqIO; from Bio.Align import PairwiseAligner; f=SeqIO.read('1st_BASE_4231957_Mutnat_K142V_cloning_m_CD154_forward__primer.ab1','abi'); r=SeqIO.read('1st_BASE_4231958_Mutnat_K142V_cloning_m_CD154_reverse__primer.ab1','abi'); a=PairwiseAligner(); a.mode='local'; a.match_score=2; a.mismatch_score=-1; a.open_gap_score=-5; a.extend_gap_score=-0.5; rev=str(r.seq.reverse_complement()); aln=a.align(str(f.seq),rev)[0]; print(aln); print('Alignment score:',aln.score); print('Aligned blocks:',aln.aligned)"
+doskey /history > command_history.txt
