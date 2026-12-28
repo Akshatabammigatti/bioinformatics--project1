@@ -1,0 +1,31 @@
+WT CD154 PROTEIN ANALYSIS
+========================================
+Protein length: 174 amino acids
+Molecular weight: 19518.93 Da
+Theoretical pI: 8.52
+Instability index: 42.74
+Aliphatic index: 82.30
+GRAVY: -0.3575
+Aromaticity: 0.0862
+
+AMINO ACID COMPOSITION
+A: 11
+C: 2
+D: 4
+E: 14
+F: 8
+G: 11
+H: 4
+I: 5
+K: 12
+L: 17
+M: 4
+N: 9
+P: 4
+Q: 12
+R: 8
+S: 19
+T: 7
+V: 16
+W: 2
+Y: 5
